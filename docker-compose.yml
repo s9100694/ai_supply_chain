@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: token_tracker
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-localdev}
+    ports:
+      - "5441:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracker -d token_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  tracker:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # 強制覆寫：container 內必須用 db hostname（不能用 localhost）
+      DATABASE_URL: postgresql://tracker:${DB_PASSWORD:-localdev}@db:5432/token_tracker
+    volumes:
+      - ./src:/app/src
+      - ./scripts:/app/scripts
+      - ./migrations:/app/migrations
+      - ./tests:/app/tests
+
+volumes:
+  pgdata:

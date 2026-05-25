@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 機密設定，部署時在伺服器上手動建立
+.env
+
+# 本機虛擬環境
+.venv
+venv/
+
+# 工具快取
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# Docker volume 資料（本機開發用）
+postgres_data/
+pgdata/
+
+# 輸出報告
+reports/
+
+# 本機 log 檔
+*.log
+logs/
