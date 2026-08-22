@@ -8,8 +8,15 @@
   - 單位：USD（原始值），轉換為十億 USD 存入 DB
 
 各公司 Capex XBRL key 不同：
-  - Microsoft/Google/Meta/NVIDIA：PaymentsToAcquirePropertyPlantAndEquipment
-  - Amazon：PaymentsToAcquireProductiveAssets
+  - Microsoft/Google/Meta：PaymentsToAcquirePropertyPlantAndEquipment
+  - Amazon/NVIDIA：PaymentsToAcquireProductiveAssets
+
+NVIDIA 自 2020-07 起停用 PaymentsToAcquirePropertyPlantAndEquipment，
+改申報 PaymentsToAcquireProductiveAssets；沿用舊 key 會導致資料靜默斷更
+（原本只抽得到 1 季）。日後若其他公司資料停止更新，應優先懷疑 key 變更。
+
+NVIDIA 財年於 1 月底結束，季度起訖不對齊日曆季，
+_extract_single_quarters 只能抽出部分季度（目前 8 季），屬已知限制。
 
 Google/Meta 多以 YTD 累計值申報，本腳本以倒推方式得出單季值。
 
@@ -36,7 +43,7 @@ COMPANIES: dict[str, dict] = {
     "google":    {"cik": "CIK0001652044", "key": "PaymentsToAcquirePropertyPlantAndEquipment"},
     "meta":      {"cik": "CIK0001326801", "key": "PaymentsToAcquirePropertyPlantAndEquipment"},
     "amazon":    {"cik": "CIK0001018724", "key": "PaymentsToAcquireProductiveAssets"},
-    "nvidia":    {"cik": "CIK0001045810", "key": "PaymentsToAcquirePropertyPlantAndEquipment"},
+    "nvidia":    {"cik": "CIK0001045810", "key": "PaymentsToAcquireProductiveAssets"},
 }
 
 EDGAR_URL = "https://data.sec.gov/api/xbrl/companyfacts/{cik}.json"

@@ -1,3 +1,7 @@
+# Compose 專案名。與目錄名一致即可 —— volume 已在下方顯式命名，
+# 不再受專案名影響。
+name: quant_ai_supply_chain
+
 services:
   db:
     image: postgres:16
@@ -34,3 +38,9 @@ services:
 
 volumes:
   pgdata:
+    # **顯式指定名稱，不讓 compose 加專案前綴。**
+    # 預設 volume 名是 <專案名>_pgdata，而專案名取自目錄名 —— 目錄一改名，
+    # compose 會找不到既有 volume 而建一個空的，整個 token_tracker 資料庫
+    # （69 MB、oss_model_traction 9,850 筆等）看起來就像被清空。
+    # 釘住名稱後，專案名可以跟著目錄改，資料不受影響。
+    name: ai_supply_chain_pgdata
