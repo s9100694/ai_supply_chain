@@ -109,7 +109,7 @@ class FakePool:
 
 
 def _insert_columns(sql: str) -> list[str]:
-    m = re.search(r"INSERT\s+INTO\s+api_pricing\s*\((.*?)\)\s*VALUES", sql, re.S | re.I)
+    m = re.search(r"INSERT\s+INTO\s+api_pricing\s*\((.*?)\)\s*VALUES", sql, re.DOTALL | re.IGNORECASE)
     assert m, "找不到 INSERT INTO api_pricing (...) VALUES"
     return [c.strip() for c in m.group(1).split(",")]
 
