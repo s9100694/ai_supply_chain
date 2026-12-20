@@ -15,7 +15,6 @@ FIELDS = (
     "cache_input_price", "batch_input_price", "batch_output_price",
     "source_url",
 )
-PRICE_FIELDS = FIELDS[3:8]
 VALID_TIERS = {"flagship", "efficient", "reasoning"}
 
 
